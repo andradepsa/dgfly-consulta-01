@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly Resolver — One Code for Every URL</title>
+<meta name="description" content="Register a URL and get a permanent Dragonfly code. Search the code and open the URL. Free identifier and resolver for articles, activities, videos and pages — no login, no limit.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Paulo Sérgio de Andrade">
+<meta name="keywords" content="Dragonfly, identifier, resolver, permanent code, URL, persistent identifier">
+<link rel="canonical" href="https://dragonfly.andradepsa-633.workers.dev/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dragonfly Resolver">
+<meta property="og:title" content="Dragonfly Resolver — One Code for Every URL">
+<meta property="og:description" content="Register a URL and get a permanent Dragonfly code. Search the code and open the URL. Free, no login, no limit.">
+<meta property="og:url" content="https://dragonfly.andradepsa-633.workers.dev/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dragonfly Resolver — One Code for Every URL">
+<meta name="twitter:description" content="Register a URL and get a permanent Dragonfly code. Search the code and open the URL. Free, no login, no limit.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Dragonfly Resolver","url":"https://dragonfly.andradepsa-633.workers.dev/","description":"Register a URL and get a permanent Dragonfly code. Search the code and open the URL. Free identifier and resolver, no login, no limit.","inLanguage":"en","author":{"@type":"Person","name":"Paulo Sérgio de Andrade","url":"https://busca-cv-lattes.cnpq.br/curriculo/7286865766488458"},"potentialAction":[{"@type":"SearchAction","target":"https://dragonfly-resolver.andradepsa-633.workers.dev/api/resolve/{code}","query-input":"required name=code"}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;background:#f8fafc}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 22px;background:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.logo span{display:inline-flex;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#14b8a6);color:#fff;align-items:center;justify-content:center}
+.counter{text-align:center;padding:28px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:14px}
+.counter small{letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#0f172a}
+.counter b{display:block;font-size:clamp(38px,8vw,64px);line-height:1.05;color:#486581;margin:14px 0 8px}
+.counter p{margin:0;color:#475569;font-weight:700}
+footer a{color:#bae6fd}
+.hero{padding:42px 22px 34px;text-align:center;background:linear-gradient(135deg,#082f49,#075985 48%,#0f766e);color:#fff}
+.hero small{letter-spacing:.16em;text-transform:uppercase;color:#bae6fd;font-weight:800}
+.hero h1{font-size:38px;line-height:1.05;margin:12px 0 0}
+.hero p{color:#e0f2fe;font-size:17px;line-height:1.55;max-width:620px;margin:16px auto 0}
+main{max-width:960px;margin:0 auto;padding:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.card h2{font-size:17px;margin:0 0 12px}label{display:block;font-weight:700;margin-bottom:6px;color:#334155}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px}
+button{width:100%;margin-top:10px;padding:12px;border-radius:10px;font-weight:900;cursor:pointer}
+.primary{border:0;background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff}
+.secondary{border:1px solid #bae6fd;background:#e0f2fe;color:#075985}
+.out{min-height:24px;margin-top:10px;font-weight:900;color:#075985;word-break:break-all}
+h2.sec{font-size:21px;margin:24px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;text-align:center}
+.steps div{border-radius:12px;padding:14px;background:#f0f9ff;border:1px solid #bae6fd}
+.steps b{color:#0284c7;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th{background:#082f49;color:#fff;padding:10px}td{border-top:1px solid #e2e8f0;padding:10px}
+.wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px}
+code.api{display:block;white-space:pre-wrap;word-break:break-all;background:#0f172a;color:#bae6fd;border-radius:12px;padding:16px;line-height:1.6}
+footer{padding:16px 22px;background:#082f49;color:#bae6fd;text-align:center;font-size:14px}
+.muted{color:#64748b}
+</style></head><body>
+<header><div class="logo"><span>D</span>Dragonfly Resolver</div></header>
+<section class="hero"><small>Identifier · Resolver</small>
+<h1>One code for every URL</h1>
+<p>Register a URL and get a permanent code. Search the code and open the URL. Simple, fast, no login.</p></section>
+<main>
+<div class="cards">
+<div class="card"><h2>Get a code</h2><label for="url">URL</label>
+<input id="url" placeholder="https://...">
+<button class="primary" id="reg">Get code</button><div class="out" id="out1"></div></div>
+<div class="card"><h2>Resolve a code</h2><label for="code">Code</label>
+<input id="code" placeholder="Dragonfly-...">
+<button class="secondary" id="res">Open URL</button><div class="out" id="out2"></div></div>
+</div>
+<h2 class="sec">Resolutions</h2>
+<div class="counter"><small>How many are being resolved?</small><b id="total">—</b><p>Total Dragonfly resolutions to date (all time)</p></div>
+<h2 class="sec">What is the Dragonfly identifier?</h2>
+<div class="card"><p>A Dragonfly code is a permanent identifier for a URL. Register a URL once and get one code. The same URL always returns the same code. Search the code at any time and open the URL.</p>
+<p class="muted">Designed for people and machines: articles, activities, courses, books, videos, pages and any work that needs to be found again without depending on a long address.</p></div>
+<h2 class="sec">Why use it?</h2>
+<div class="steps"><div><b>Free</b><br>No login</div><div><b>One code</b><br>Same URL, same code</div><div><b>Simple</b><br>Register and resolve</div><div><b>Open</b><br>Works by page and API</div></div>
+<h2 class="sec">Who is it for?</h2>
+<div class="card"><p>Authors, teachers, students, researchers and creators who publish online and want a short, stable code to share, print and cite.</p></div>
+<h2 class="sec">How it works</h2>
+<div class="steps"><div><b>1</b><br>Register a URL</div><div><b>2</b><br>Get a code</div>
+<div><b>3</b><br>Search the code</div><div><b>4</b><br>Open the URL</div></div>
+<h2 class="sec">Code formats</h2>
+<div class="wrap"><table>
+<tr><th>Prefix</th><th>-</th><th>_</th><th>.</th><th>~</th></tr>
+<tr><td><b>DRA</b></td><td>DRA-12</td><td>DRA_12</td><td>DRA.12</td><td>DRA~12</td></tr>
+<tr><td><b>GON</b></td><td>GON-12</td><td>GON_12</td><td>GON.12</td><td>GON~12</td></tr>
+<tr><td><b>FLY</b></td><td>FLY-12</td><td>FLY_12</td><td>FLY.12</td><td>FLY~12</td></tr>
+<tr><td><b>DRAGONFLY</b></td><td>DRAGONFLY-12</td><td>DRAGONFLY_12</td><td>DRAGONFLY.12</td><td>DRAGONFLY~12</td></tr>
+</table></div>
+<p class="muted">12 characters after the symbol. 51.6 sextillion possibilities.</p>
+<h2 class="sec">API</h2>
+<code class="api">POST /api/register {"url":"https://..."}
+GET /api/resolve/Dragonfly-&lt;12&gt;  (returns url + opens)
+GET /api/stats  (total opens) · GET /api/stats/Dragonfly-&lt;12&gt;
+/r/Dragonfly-&lt;12&gt;</code>
+</main>
+<footer>Dragonfly Resolver — a simple identifier and resolver. · <a href="https://busca-cv-lattes.cnpq.br/curriculo/7286865766488458" target="_blank" rel="noopener">Lattes</a> · <a href="https://andradepsa.github.io/fly/">Dragonfly</a></footer>
+<script>
+const API='https://dragonfly-resolver.andradepsa-633.workers.dev';
+const $=id=>document.getElementById(id);
+fetch('data/stats.json').then(r=>r.json()).then(d=>{$('total').textContent=Number(d.total||0).toLocaleString('en-US')}).catch(()=>{});
+$('reg').onclick=async()=>{const u=$('url').value.trim();if(!u)return;$('out1').textContent='Working...';
+try{const r=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})});
+const d=await r.json();$('out1').textContent=d.code||d.error||'Could not get a code.'}catch(e){$('out1').textContent='Could not get a code.'}};
+$('res').onclick=async()=>{const c=$('code').value.trim();if(!c)return;$('out2').textContent='Searching...';
+try{const r=await fetch(API+'/api/resolve/'+encodeURIComponent(c));const d=await r.json();
+$('out2').textContent='';
+if(d.url&&d.url.startsWith('https://')){const a=document.createElement('a');
+a.href=d.url;a.target='_blank';a.rel='noopener';a.textContent=d.url;$('out2').appendChild(a);
+if(d.opens!=null)$('out2').appendChild(document.createTextNode(' — opened '+d.opens+' time(s)'))}
+else{$('out2').textContent=d.error||'Code not found.'}}
+catch(e){$('out2').textContent='Could not search.'}};
+</script></body></html>
+<script>/*2026-12-25 18:32 andradepsageral2@gmail.com: 10 paginas GitHub de consulta +
+10 de gerar atras desta pagina (so o endereco e da Cloudflare). MMC escolhe a
+pagina menos usada, sem espera. Consulta nao chama programa; gerar so chama o
+Worker para URL nova (gravar de verdade). Codigo existente nao muda; mesma URL,
+mesmo codigo. Se a copia escolhida atrasar, cai para a leitura central data/.*/
+(()=>{const OF=window.fetch.bind(window);
+const CONSULTA=Array.from({length:10},(_,i)=>'https://andradepsa.github.io/dgfly-consulta-'+String(i+1).padStart(2,'0')+'/');
+const GERA=Array.from({length:10},(_,i)=>'https://andradepsa.github.io/dgfly-consulta-'+String(i+1).padStart(2,'0')+'/gera/');
+const WORKER='https://dragonfly-resolver.andradepsa-633.workers.dev';
+function mmc(lista,tipo){let c={};try{c=JSON.parse(localStorage.getItem('dgfly-mmc')||'{}')}catch(e){}
+  const usos=lista.map(u=>c[tipo+u]||0);const min=Math.min(...usos);
+  const livres=lista.filter((u,i)=>usos[i]===min);
+  const esc=livres[Math.floor(Math.random()*livres.length)];
+  c[tipo+esc]=(c[tipo+esc]||0)+1;try{localStorage.setItem('dgfly-mmc',JSON.stringify(c))}catch(e){}
+  return esc}
+const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}});
+const local=()=>{try{return JSON.parse(localStorage.getItem('dgfly-local')||'{}')}catch(e){return{}}};
+let DB=null;
+async function db(){if(!DB)DB=(async()=>{let files=[];try{const r=await OF('data/index.json',{cache:'force-cache'});if(r.ok)files=(await r.json()).files||[]}catch(e){}
+  const byCode={},byUrl={};for(const f of files){try{const r=await OF(f,{cache:'force-cache'});if(!r.ok)continue;const d=await r.json();for(const k in d){byCode[k]=d[k];byUrl[d[k]]=k}}catch(e){}}
+  const l=local();for(const k in l){byCode[k]=l[k];byUrl[l[k]]=k}return{byCode,byUrl}})();return DB}
+async function sha(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
+async function hashCode(url){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';const h=await sha(url);let s='';for(let i=0;i<12;i++)s+=A[h[i]%62];return'Dragonfly-'+s}
+async function flush(){const q=JSON.parse(localStorage.getItem('dgfly-queue')||'[]');const left=[];
+  for(const url of q){try{const r=await OF(WORKER+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,code:Object.keys(local()).find(k=>local()[k]===url)})});if(!r.ok)left.push(url)}catch(e){left.push(url)}}
+  localStorage.setItem('dgfly-queue',JSON.stringify(left))}
+window.fetch=async(u,o={})=>{u=String(u);
+  if(u.includes('/api/stats')){try{const r=await OF('data/stats.json',{cache:'no-cache'});if(r.ok)return r}catch(e){}return OF(u,o)}
+  if(u.includes('/api/resolve/')){const c=decodeURIComponent(u.split('/api/resolve/')[1]);
+    const l=local();if(l[c])return J({code:c,url:l[c]});
+    const suf=c.split(/[-_.~]/).pop();
+    if(suf){try{const site=mmc(CONSULTA,'c');const r=await OF(site+'data/p-'+suf.charCodeAt(0).toString(16).padStart(2,'0')+'.json',{cache:'force-cache'});
+      if(r.ok){const d=await r.json();if(d[c])return J({code:c,url:d[c]})}}catch(e){}}
+    const d=await db();if(d.byCode[c])return J({code:c,url:d.byCode[c]});
+    try{return await OF(u,o)}catch(e){return J({error:'Code not found.'},404)}}
+  if(u.includes('/api/register')){let url='';try{url=JSON.parse(o.body).url}catch(e){}
+    if(url){try{const h=await sha(url);const site=mmc(GERA,'g');
+      const r=await OF(site+'data/u-'+(h[0]>>2).toString().padStart(2,'0')+'.json',{cache:'force-cache'});
+      if(r.ok){const d=await r.json();if(d[url])return J({code:d[url],url})}}catch(e){}
+      const d=await db();if(d.byUrl[url])return J({code:d.byUrl[url],url});
+      try{const r=await OF(u,o);if(r.ok)return r}catch(e){}
+      const code=await hashCode(url);const l=local();l[code]=url;localStorage.setItem('dgfly-local',JSON.stringify(l));
+      const q=JSON.parse(localStorage.getItem('dgfly-queue')||'[]');if(!q.includes(url))q.push(url);
+      localStorage.setItem('dgfly-queue',JSON.stringify(q));return J({code,url})}}
+  return OF(u,o)};
+OF('data/stats.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{document.getElementById('total').textContent=Number(d.total||0).toLocaleString('en-US')}).catch(()=>{});
+if(localStorage.getItem('dgfly-queue')&&localStorage.getItem('dgfly-queue')!=='[]')flush();})();</script>
